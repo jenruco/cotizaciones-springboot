@@ -1,5 +1,6 @@
 package com.jenruco.cotizacion.infraestructure.adapter.in.controller.dto.request;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -17,9 +18,11 @@ public class EliminarCotizacionDetalleReqDto {
 
     @NotNull(message = "El id es obligatorio")
     @Positive(message = "El id no puede ser negativo")
+    @Schema(example = "1")
     private Long id;
 
     @NotBlank(message = "El usuario de creación es obligatorio")
 	@Size(max = 50, message = "El usuario de creación no puede exceder los 50 caracteres")
+    @Schema(example = "admin")
     private String usrCreacion;
 }

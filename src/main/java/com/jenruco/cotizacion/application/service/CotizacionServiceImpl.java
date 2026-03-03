@@ -44,6 +44,24 @@ public class CotizacionServiceImpl implements CotizacionService {
     private final CotizacionMapper cotizacionMapper;
     private final static Logger log = LoggerFactory.getLogger(CotizacionServiceImpl.class);
 
+    /**
+     * Crea una nueva cotización en el sistema.
+     *
+     * <p>Requiere al menos un ítem en el detalle. Calcula automáticamente el total PVP,
+     * total costo y rentabilidad en base a los productos incluidos.</p>
+     *
+     * @param cotizacionReq {@link CotizacionReqDto} con los datos de la cotización y su detalle.
+     *
+     * @return {@link CotizacionResDto} con la información de la cotización creada.
+     *
+     * @throws CustomException si el detalle está vacío, el cliente no existe,
+     *         el código ya está registrado, o algún producto del detalle no existe.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     * 
+     */
     @Override
     @Transactional
     public CotizacionResDto crearCotizacion(CotizacionReqDto cotizacionReq) {
@@ -118,18 +136,63 @@ public class CotizacionServiceImpl implements CotizacionService {
         return cotizacionMapper.toDto(cotizacionRes);
     }
 
+    /**
+     * Obtiene la lista de todas las cotizaciones registradas en el sistema.
+     *
+     * <p>Retorna todas las cotizaciones independientemente de su estado (activas e inactivas).</p>
+     *
+     * @return {@link List} de {@link CotizacionResDto} con la información de todas las cotizaciones.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     * 
+     */
     @Override
     public List<CotizacionResDto> obTodasCotizaciones() {
         List<Cotizacion> lista = cotizacionRepository.findAll();
         return cotizacionMapper.toDtoList(lista);
     }
 
+    /**
+     * Obtiene la información de una cotización por su identificador.
+     *
+     * @param id Identificador único de la cotización a consultar.
+     *
+     * @return {@link CotizacionResDto} con la información de la cotización encontrada.
+     *
+     * @throws CustomException si el identificador es nulo o la cotización no existe.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     * 
+     */
     @Override
     public CotizacionResDto getById(Long id) {
         Cotizacion cotizacion = cotizacionRepository.findById(id);
         return cotizacionMapper.toDto(cotizacion);
     }
 
+    /**
+     * Realiza la eliminación lógica (soft-delete) de una cotización y su detalle.
+     *
+     * <p>No elimina los registros físicamente de la base de datos, sino que actualiza
+     * el campo {@code estado} a {@code 'I'} (inactivo) tanto en la cotización
+     * como en todos sus ítems de detalle.</p>
+     *
+     * @param id              Identificador único de la cotización a eliminar.
+     * @param eliminarRegReq  {@link EliminarRegistroReqDto} con el usuario que ejecuta la operación.
+     *
+     * @return {@link CotizacionResDto} con la información de la cotización tras la eliminación.
+     *
+     * @throws CustomException si el identificador es nulo o la cotización no existe.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     * 
+     */
     @Override
     @Transactional
     public CotizacionResDto eliminarCotizacion(Long id, EliminarRegistroReqDto eliminarRegReq) {
@@ -159,6 +222,25 @@ public class CotizacionServiceImpl implements CotizacionService {
         return cotizacionMapper.toDto(cotizacionRes);
     }
 
+    /**
+     * Agrega un nuevo ítem al detalle de una cotización existente.
+     *
+     * <p>Tras agregar el ítem, recalcula automáticamente el total PVP,
+     * total costo y rentabilidad de la cotización.</p>
+     *
+     * @param id            Identificador único de la cotización a la que se agrega el ítem.
+     * @param detCotizacion {@link AggCotizacionDetalleReqDto} con los datos del ítem a agregar.
+     *                      Los campos son validados con {@code @Valid} antes de ingresar al servicio.
+     *
+     * @return {@link CotizacionResDto} con la información actualizada de la cotización.
+     *
+     * @throws CustomException si la cotización no existe o el producto no existe.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     * 
+     */
     @Override
     @Transactional
     public CotizacionResDto agregaItem(Long id, AggCotizacionDetalleReqDto cotizacionDetReq) {
@@ -209,6 +291,24 @@ public class CotizacionServiceImpl implements CotizacionService {
         return cotizacionMapper.toDto(cotizacionRes);
     }
 
+    /**
+     * Realiza la eliminación lógica (soft-delete) de un ítem del detalle de una cotización.
+     *
+     * <p>No elimina el registro físicamente de la base de datos, sino que actualiza
+     * el campo {@code estado} del ítem a {@code 'I'} (inactivo).</p>
+     *
+     * @param id            Identificador único de la cotización propietaria del ítem.
+     * @param detCotizacion {@link EliminarCotizacionDetalleReqDto} con el identificador del ítem a eliminar.
+     *                      Los campos son validados con {@code @Valid} antes de ingresar al servicio.
+     *
+     * @return {@link CotizacionResDto} con la información actualizada de la cotización.
+     *
+     * @throws CustomException si la cotización no existe o el ítem de detalle no existe.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     */
     @Override
     @Transactional
     public CotizacionResDto eliminarItem(Long id, EliminarCotizacionDetalleReqDto eliminarItemReq) {
@@ -233,6 +333,27 @@ public class CotizacionServiceImpl implements CotizacionService {
         return cotizacionMapper.toDto(cotizacionRes);
     }
 
+    /**
+     * Edita una cotización existente y su detalle.
+     *
+     * <p>Permite modificar el cliente, código y los ítems del detalle. Los ítems que
+     * no vengan en la solicitud serán marcados como inactivos (soft-delete). Los ítems
+     * nuevos (sin {@code id}) serán creados, y los existentes serán actualizados.
+     * Recalcula automáticamente el total PVP, total costo y rentabilidad.</p>
+     *
+     * @param id                Identificador único de la cotización a editar.
+     * @param editCotizacionReq {@link EditarCotizacionReqDto} con los nuevos datos de la cotización y su detalle.
+     *
+     * @return {@link CotizacionResDto} con la información actualizada de la cotización.
+     *
+     * @throws CustomException si la cotización no existe, el cliente no existe,
+     *         o algún producto del detalle no existe.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     * 
+     */
     @Override
     @Transactional
     public CotizacionResDto editarCotizacion(Long id, EditarCotizacionReqDto cotizacionReq) {

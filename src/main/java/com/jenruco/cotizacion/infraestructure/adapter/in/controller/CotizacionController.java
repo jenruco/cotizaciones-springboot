@@ -34,27 +34,98 @@ public class CotizacionController {
 
     private final CotizacionService cotizacionService;
 
+    /**
+     * Crea una nueva cotización en el sistema.
+     *
+     * <p>Requiere al menos un ítem en el detalle. Calcula automáticamente el total PVP,
+     * total costo y rentabilidad en base a los productos incluidos.</p>
+     *
+     * @param cotizacionReq {@link CotizacionReqDto} con los datos de la cotización y su detalle.
+     *                      Los campos son validados con {@code @Valid} antes de ingresar al servicio.
+     *
+     * @return {@link ResponseEntity} con status {@code 201 Created} y el cuerpo
+     *         {@link CotizacionResDto} con la información de la cotización creada.
+     *
+     * @throws CustomException si el detalle está vacío, el cliente no existe,
+     *         el código ya está registrado, o algún producto del detalle no existe.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     * 
+     */
     @PostMapping
     @Operation(summary = "Crear nueva cotización", description = "EndPoint que permite la creación de una nueva cotización")
-    public ResponseEntity<CotizacionResDto> crearProducto(@RequestBody @Valid CotizacionReqDto cotizacionReq) {
+    public ResponseEntity<CotizacionResDto> crearCotizacion(@RequestBody @Valid CotizacionReqDto cotizacionReq) {
         CotizacionResDto cotizacionRes = cotizacionService.crearCotizacion(cotizacionReq);
         return ResponseEntity.status(HttpStatus.CREATED).body(cotizacionRes);
     }
 
+    /**
+     * Edita una cotización existente y su detalle.
+     *
+     * <p>Permite modificar el cliente, código y los ítems del detalle. Los ítems que
+     * no vengan en la solicitud serán marcados como inactivos (soft-delete). Los ítems
+     * nuevos (sin {@code id}) serán creados, y los existentes serán actualizados.
+     * Recalcula automáticamente el total PVP, total costo y rentabilidad.</p>
+     *
+     * @param id                Identificador único de la cotización a editar.
+     * @param editCotizacionReq {@link EditarCotizacionReqDto} con los nuevos datos de la cotización y su detalle.
+     *                          Los campos son validados con {@code @Valid} antes de ingresar al servicio.
+     *
+     * @return {@link ResponseEntity} con status {@code 201 Created} y el cuerpo
+     *         {@link CotizacionResDto} con la información actualizada de la cotización.
+     *
+     * @throws CustomException si la cotización no existe, el cliente no existe,
+     *         o algún producto del detalle no existe.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     * 
+     */
     @PutMapping("/{id}")
     @Operation(summary = "Editar Cotización", description = "EndPoint que permite la edición de una cotización")
-    public ResponseEntity<CotizacionResDto> editarProducto(@PathVariable Long id, @RequestBody @Valid EditarCotizacionReqDto editCotizacionReq) {
-        CotizacionResDto productoRes = cotizacionService.editarCotizacion(id, editCotizacionReq);
-        return ResponseEntity.status(HttpStatus.CREATED).body(productoRes);
+    public ResponseEntity<CotizacionResDto> editarCotizacion(@PathVariable Long id, @RequestBody @Valid EditarCotizacionReqDto editCotizacionReq) {
+        CotizacionResDto cotizacionRes = cotizacionService.editarCotizacion(id, editCotizacionReq);
+        return ResponseEntity.status(HttpStatus.CREATED).body(cotizacionRes);
     }
 
+    /**
+     * Obtiene la lista de todas las cotizaciones registradas en el sistema.
+     *
+     * <p>Retorna todas las cotizaciones independientemente de su estado (activas e inactivas).</p>
+     *
+     * @return {@link ResponseEntity} con status {@code 200 OK} y el cuerpo
+     *         {@link List} de {@link CotizacionResDto} con la información de todas las cotizaciones.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     * 
+     */
     @GetMapping
     @Operation(summary = "Obtener todas las cotizaciones", description = "EndPoint que permite obtener todas las cotizaciones")
-    public ResponseEntity<List<CotizacionResDto>> obtTodosProductos() {
+    public ResponseEntity<List<CotizacionResDto>> obTodasCotizaciones() {
         List<CotizacionResDto> listaCotizaciones = cotizacionService.obTodasCotizaciones();
         return ResponseEntity.status(HttpStatus.OK).body(listaCotizaciones);
     }
 
+    /**
+     * Obtiene la información de una cotización por su identificador.
+     *
+     * @param id Identificador único de la cotización a consultar.
+     *
+     * @return {@link ResponseEntity} con status {@code 200 OK} y el cuerpo
+     *         {@link CotizacionResDto} con la información de la cotización encontrada.
+     *
+     * @throws CustomException si el identificador es nulo o la cotización no existe.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     * 
+     */
     @GetMapping("/{id}")
     @Operation(summary = "Obtener cotización por id", description = "EndPoint que permite obtener una cotización por su id")
     public ResponseEntity<CotizacionResDto> obtCotizacionById(@PathVariable Long id) {
@@ -62,6 +133,26 @@ public class CotizacionController {
         return ResponseEntity.status(HttpStatus.OK).body(cotizacion);
     }
 
+    /**
+     * Realiza la eliminación lógica (soft-delete) de una cotización y su detalle.
+     *
+     * <p>No elimina los registros físicamente de la base de datos, sino que actualiza
+     * el campo {@code estado} a {@code 'I'} (inactivo) tanto en la cotización
+     * como en todos sus ítems de detalle.</p>
+     *
+     * @param id              Identificador único de la cotización a eliminar.
+     * @param eliminarRegReq  {@link EliminarRegistroReqDto} con el usuario que ejecuta la operación.
+     *
+     * @return {@link ResponseEntity} con status {@code 200 OK} y el cuerpo
+     *         {@link CotizacionResDto} con la información de la cotización tras la eliminación.
+     *
+     * @throws CustomException si el identificador es nulo o la cotización no existe.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     * 
+     */
     @DeleteMapping("/{id}")
     @Operation(summary = "Eliminar cotización", description = "EndPoint que permite la eliminación de una cotización")
     public ResponseEntity<CotizacionResDto> eliminarCotizacion(@PathVariable Long id, @RequestBody @Valid EliminarRegistroReqDto eliminarRegReq) {
@@ -69,18 +160,58 @@ public class CotizacionController {
         return ResponseEntity.status(HttpStatus.OK).body(cotizacionRes);
     }
 
-    @PutMapping("/agregar-item/{id}")
+    /**
+     * Agrega un nuevo ítem al detalle de una cotización existente.
+     *
+     * <p>Tras agregar el ítem, recalcula automáticamente el total PVP,
+     * total costo y rentabilidad de la cotización.</p>
+     *
+     * @param id            Identificador único de la cotización a la que se agrega el ítem.
+     * @param detCotizacion {@link AggCotizacionDetalleReqDto} con los datos del ítem a agregar.
+     *                      Los campos son validados con {@code @Valid} antes de ingresar al servicio.
+     *
+     * @return {@link ResponseEntity} con status {@code 201 Created} y el cuerpo
+     *         {@link CotizacionResDto} con la información actualizada de la cotización.
+     *
+     * @throws CustomException si la cotización no existe o el producto no existe.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     * 
+     */
+    @PutMapping("/{id}/agregar-item")
     @Operation(summary = "Agregar ítem a la cotización", description = "EndPoint que permite agregar un item a la cotización")
-    public ResponseEntity<CotizacionResDto> actCostoPvpProducto(@PathVariable Long id, @RequestBody @Valid AggCotizacionDetalleReqDto detCotizacion) {
+    public ResponseEntity<CotizacionResDto> agregaItem(@PathVariable Long id, @RequestBody @Valid AggCotizacionDetalleReqDto detCotizacion) {
         CotizacionResDto cotizacionRes = cotizacionService.agregaItem(id, detCotizacion);
         return ResponseEntity.status(HttpStatus.CREATED).body(cotizacionRes);
     }
 
-    @DeleteMapping("/eliminar-item/{id}")
+    /**
+     * Realiza la eliminación lógica (soft-delete) de un ítem del detalle de una cotización.
+     *
+     * <p>No elimina el registro físicamente de la base de datos, sino que actualiza
+     * el campo {@code estado} del ítem a {@code 'I'} (inactivo).</p>
+     *
+     * @param id            Identificador único de la cotización propietaria del ítem.
+     * @param detCotizacion {@link EliminarCotizacionDetalleReqDto} con el identificador del ítem a eliminar.
+     *                      Los campos son validados con {@code @Valid} antes de ingresar al servicio.
+     *
+     * @return {@link ResponseEntity} con status {@code 201 Created} y el cuerpo
+     *         {@link CotizacionResDto} con la información actualizada de la cotización.
+     *
+     * @throws CustomException si la cotización no existe o el ítem de detalle no existe.
+     *
+     * @author Henry Pérez
+     * @version 1.0
+     * @since 02-03-2026
+     * 
+     */
+    @DeleteMapping("/{id}/eliminar-item")
     @Operation(summary = "Eliminar ítem a la cotización", description = "EndPoint que permite eliminar un item a la cotización")
     public ResponseEntity<CotizacionResDto> eliminarItem(@PathVariable Long id, @RequestBody @Valid EliminarCotizacionDetalleReqDto detCotizacion) {
         CotizacionResDto cotizacionRes = cotizacionService.eliminarItem(id, detCotizacion);
-        return ResponseEntity.status(HttpStatus.CREATED).body(cotizacionRes);
+        return ResponseEntity.status(HttpStatus.OK).body(cotizacionRes);
     }
     
 }

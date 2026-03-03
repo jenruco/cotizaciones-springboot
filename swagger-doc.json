@@ -1,0 +1,1060 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "APIs para gestión de cotizaciones",
+        "description": "Se exponen las APIs para crear y gestionar productos, clientes y cotizaciones",
+        "version": "1.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8080",
+            "description": "Generated server url"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Productos",
+            "description": "Operaciones sobre los Productos"
+        },
+        {
+            "name": "Cotizaciones",
+            "description": "Operaciones sobre las cotizaciones"
+        },
+        {
+            "name": "Clientes",
+            "description": "Operaciones sobre los Clientes"
+        }
+    ],
+    "paths": {
+        "/api/productos/{id}": {
+            "get": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Obtener producto por id",
+                "description": "EndPoint que permite obtener un producto por su id",
+                "operationId": "obtProductoById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProductoResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Editar producto",
+                "description": "EndPoint que permite la edición de un producto",
+                "operationId": "editarProducto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProductoReqDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProductoResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Eliminar Producto",
+                "description": "EndPoint que permite la eliminación de un producto",
+                "operationId": "eliminarProducto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EliminarRegistroReqDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProductoResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/productos/{id}/costo-producto": {
+            "put": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Editar costo y pvp del producto",
+                "description": "EndPoint que permite la edición del costo y pvp de un producto",
+                "operationId": "actCostoPvpProducto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ActCostoPvpProductoReqDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProductoResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/cotizaciones/{id}": {
+            "get": {
+                "tags": [
+                    "Cotizaciones"
+                ],
+                "summary": "Obtener cotización por id",
+                "description": "EndPoint que permite obtener una cotización por su id",
+                "operationId": "obtCotizacionById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CotizacionResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Cotizaciones"
+                ],
+                "summary": "Editar Cotización",
+                "description": "EndPoint que permite la edición de una cotización",
+                "operationId": "editarCotizacion",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EditarCotizacionReqDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CotizacionResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Cotizaciones"
+                ],
+                "summary": "Eliminar cotización",
+                "description": "EndPoint que permite la eliminación de una cotización",
+                "operationId": "eliminarCotizacion",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EliminarRegistroReqDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CotizacionResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/cotizaciones/{id}/agregar-item": {
+            "put": {
+                "tags": [
+                    "Cotizaciones"
+                ],
+                "summary": "Agregar ítem a la cotización",
+                "description": "EndPoint que permite agregar un item a la cotización",
+                "operationId": "agregaItem",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AggCotizacionDetalleReqDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CotizacionResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/clientes/{id}": {
+            "get": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Obtener cliente por id",
+                "description": "EndPoint que permite obtener un cliente por su id",
+                "operationId": "obtClienteById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ClienteResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Editar cliente",
+                "description": "EndPoint que permite la edición de un cliente",
+                "operationId": "editarCliente",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ClienteReqDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ClienteResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Eliminar cliente",
+                "description": "EndPoint que permite la eliminación lógica (soft-delete) de un cliente",
+                "operationId": "eliminarCliente",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EliminarClienteReqDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ClienteResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/productos": {
+            "get": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Obtener todos los productos",
+                "description": "EndPoint que permite obtener todos los productos",
+                "operationId": "obtTodosProductos",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ProductoResDto"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Crear nuevo producto",
+                "description": "EndPoint que permite la creación de un nuevo producto",
+                "operationId": "crearProducto",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProductoReqDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProductoResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/cotizaciones": {
+            "get": {
+                "tags": [
+                    "Cotizaciones"
+                ],
+                "summary": "Obtener todas las cotizaciones",
+                "description": "EndPoint que permite obtener todas las cotizaciones",
+                "operationId": "obTodasCotizaciones",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/CotizacionResDto"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Cotizaciones"
+                ],
+                "summary": "Crear nueva cotización",
+                "description": "EndPoint que permite la creación de una nueva cotización",
+                "operationId": "crearCotizacion",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CotizacionReqDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CotizacionResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/clientes": {
+            "get": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Obtener todos los clientes",
+                "description": "EndPoint que permite obtener todos los clientes",
+                "operationId": "obtTodosClientes",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ClienteResDto"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Crear nuevo cliente",
+                "description": "EndPoint que permite la creación de un nuevo cliente",
+                "operationId": "crearCliente",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ClienteReqDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ClienteResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/cotizaciones/{id}/eliminar-item": {
+            "delete": {
+                "tags": [
+                    "Cotizaciones"
+                ],
+                "summary": "Eliminar ítem a la cotización",
+                "description": "EndPoint que permite eliminar un item a la cotización",
+                "operationId": "eliminarItem",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EliminarCotizacionDetalleReqDto"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CotizacionResDto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ProductoReqDto": {
+                "type": "object",
+                "properties": {
+                    "nombre": {
+                        "type": "string",
+                        "maxLength": 150,
+                        "minLength": 0
+                    },
+                    "costo": {
+                        "type": "number"
+                    },
+                    "pvp": {
+                        "type": "number"
+                    },
+                    "estado": {
+                        "type": "string",
+                        "maxLength": 1,
+                        "minLength": 0
+                    },
+                    "usrCreacion": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 0
+                    }
+                },
+                "required": [
+                    "costo",
+                    "nombre",
+                    "pvp",
+                    "usrCreacion"
+                ]
+            },
+            "ProductoResDto": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "nombre": {
+                        "type": "string"
+                    },
+                    "costo": {
+                        "type": "number"
+                    },
+                    "pvp": {
+                        "type": "number"
+                    },
+                    "estado": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ActCostoPvpProductoReqDto": {
+                "type": "object",
+                "properties": {
+                    "costo": {
+                        "type": "number"
+                    },
+                    "pvp": {
+                        "type": "number"
+                    },
+                    "usrCreacion": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 0
+                    }
+                },
+                "required": [
+                    "costo",
+                    "pvp",
+                    "usrCreacion"
+                ]
+            },
+            "EditarCotizacionDetalleReqDto": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "productoId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "cantidad": {
+                        "type": "number"
+                    },
+                    "estado": {
+                        "type": "string",
+                        "maxLength": 1,
+                        "minLength": 0
+                    }
+                },
+                "required": [
+                    "cantidad",
+                    "productoId"
+                ]
+            },
+            "EditarCotizacionReqDto": {
+                "type": "object",
+                "properties": {
+                    "clienteId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "codigo": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 0
+                    },
+                    "estado": {
+                        "type": "string",
+                        "maxLength": 1,
+                        "minLength": 0
+                    },
+                    "usrCreacion": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 0
+                    },
+                    "detalle": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/EditarCotizacionDetalleReqDto"
+                        }
+                    }
+                },
+                "required": [
+                    "clienteId",
+                    "codigo",
+                    "usrCreacion"
+                ]
+            },
+            "ClienteResDto": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "ruc": {
+                        "type": "string"
+                    },
+                    "nombre": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "telefono": {
+                        "type": "string"
+                    },
+                    "estado": {
+                        "type": "string"
+                    }
+                }
+            },
+            "CotizacionDetalleResDto": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "producto": {
+                        "$ref": "#/components/schemas/ProductoResDto"
+                    },
+                    "costoUnitario": {
+                        "type": "number"
+                    },
+                    "pvpUnitario": {
+                        "type": "number"
+                    },
+                    "cantidad": {
+                        "type": "number"
+                    },
+                    "subtotal": {
+                        "type": "number"
+                    },
+                    "estado": {
+                        "type": "string"
+                    }
+                }
+            },
+            "CotizacionResDto": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "cliente": {
+                        "$ref": "#/components/schemas/ClienteResDto"
+                    },
+                    "codigo": {
+                        "type": "string"
+                    },
+                    "totalPvp": {
+                        "type": "number"
+                    },
+                    "totalCosto": {
+                        "type": "number"
+                    },
+                    "rentabilidad": {
+                        "type": "number"
+                    },
+                    "estado": {
+                        "type": "string"
+                    },
+                    "detalles": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CotizacionDetalleResDto"
+                        }
+                    }
+                }
+            },
+            "AggCotizacionDetalleReqDto": {
+                "type": "object",
+                "properties": {
+                    "productoId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "cantidad": {
+                        "type": "number"
+                    },
+                    "estado": {
+                        "type": "string",
+                        "maxLength": 1,
+                        "minLength": 0
+                    },
+                    "usrCreacion": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 0
+                    }
+                },
+                "required": [
+                    "cantidad",
+                    "productoId",
+                    "usrCreacion"
+                ]
+            },
+            "ClienteReqDto": {
+                "type": "object",
+                "properties": {
+                    "ruc": {
+                        "type": "string",
+                        "maxLength": 13,
+                        "minLength": 0
+                    },
+                    "nombre": {
+                        "type": "string",
+                        "maxLength": 150,
+                        "minLength": 0
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "maxLength": 150,
+                        "minLength": 0
+                    },
+                    "telefono": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "minLength": 0
+                    },
+                    "estado": {
+                        "type": "string",
+                        "maxLength": 1,
+                        "minLength": 0
+                    },
+                    "usrCreacion": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 0
+                    }
+                },
+                "required": [
+                    "email",
+                    "nombre",
+                    "ruc",
+                    "usrCreacion"
+                ]
+            },
+            "CotizacionDetalleReqDto": {
+                "type": "object",
+                "properties": {
+                    "productoId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "cantidad": {
+                        "type": "number"
+                    },
+                    "estado": {
+                        "type": "string",
+                        "maxLength": 1,
+                        "minLength": 0
+                    }
+                },
+                "required": [
+                    "cantidad",
+                    "productoId"
+                ]
+            },
+            "CotizacionReqDto": {
+                "type": "object",
+                "properties": {
+                    "clienteId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "codigo": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 0
+                    },
+                    "estado": {
+                        "type": "string",
+                        "maxLength": 1,
+                        "minLength": 0
+                    },
+                    "usrCreacion": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 0
+                    },
+                    "detalle": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CotizacionDetalleReqDto"
+                        }
+                    }
+                },
+                "required": [
+                    "clienteId",
+                    "codigo",
+                    "usrCreacion"
+                ]
+            },
+            "EliminarRegistroReqDto": {
+                "type": "object",
+                "properties": {
+                    "usrCreacion": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 0
+                    }
+                },
+                "required": [
+                    "usrCreacion"
+                ]
+            },
+            "EliminarCotizacionDetalleReqDto": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "usrCreacion": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 0
+                    }
+                },
+                "required": [
+                    "id",
+                    "usrCreacion"
+                ]
+            },
+            "EliminarClienteReqDto": {
+                "type": "object",
+                "properties": {
+                    "usrCreacion": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "minLength": 0
+                    }
+                },
+                "required": [
+                    "usrCreacion"
+                ]
+            }
+        }
+    }
+}

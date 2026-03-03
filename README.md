@@ -1,13 +1,13 @@
 # 📋 Microservicio de Gestión de Cotizaciones
 
-API REST desarrollada con **Java 17** y **Spring Boot** para la gestión de cotizaciones comerciales. Permite administrar clientes, productos y cotizaciones con sus respectivos detalles, incluyendo cálculo automático de rentabilidad.
+API REST desarrollada con **Java 17** y **Spring Boot 4.0.3** para la gestión de cotizaciones comerciales. Permite administrar clientes, productos y cotizaciones con sus respectivos detalles, incluyendo cálculo automático de rentabilidad.
 
 ---
 
 ## 🧱 Tecnologías utilizadas
 
 - Java 17
-- Spring Boot
+- Spring Boot 4.0.3
 - Spring Data JPA
 - Oracle Database
 - Swagger / OpenAPI 3 (SpringDoc)
@@ -62,7 +62,6 @@ spring.jpa.database-platform=org.hibernate.dialect.OracleDialect
 ### Requisitos previos
 
 - Java 17 instalado (`java -version`)
-- Maven instalado
 - Oracle Database corriendo y configurado
 
 ### Pasos
@@ -71,7 +70,7 @@ spring.jpa.database-platform=org.hibernate.dialect.OracleDialect
 
 ```bash
 git clone <url-del-repositorio>
-cd cotizacion
+cd cotizaciones-springboot
 ```
 
 **2. Compilar el proyecto**
@@ -85,7 +84,6 @@ mvn clean install
 ```bash
 mvn spring-boot:run
 ```
-
 
 La aplicación estará disponible en: `http://localhost:8080`
 
@@ -123,7 +121,7 @@ Desde ahí es posible explorar y probar todos los endpoints disponibles agrupado
 | `GET` | `/api/productos` | Obtener todos los productos |
 | `GET` | `/api/productos/{id}` | Obtener producto por ID |
 | `PUT` | `/api/productos/{id}` | Editar producto |
-| `PUT` | `/api/productos/costo-producto/{id}` | Actualizar costo y PVP |
+| `PUT` | `/api/productos/{id}/costo-producto` | Actualizar costo y PVP |
 | `DELETE` | `/api/productos/{id}` | Eliminación lógica |
 
 ### Cotizaciones — `/api/cotizaciones`
@@ -135,8 +133,8 @@ Desde ahí es posible explorar y probar todos los endpoints disponibles agrupado
 | `GET` | `/api/cotizaciones/{id}` | Obtener cotización por ID |
 | `PUT` | `/api/cotizaciones/{id}` | Editar cotización |
 | `DELETE` | `/api/cotizaciones/{id}` | Eliminación lógica |
-| `PUT` | `/api/cotizaciones/agregar-item/{id}` | Agregar ítem al detalle |
-| `DELETE` | `/api/cotizaciones/eliminar-item/{id}` | Eliminar ítem del detalle |
+| `PUT` | `/api/cotizaciones/{id}/agregar-item` | Agregar ítem al detalle |
+| `DELETE` | `/api/cotizaciones/{id}/eliminar-item` | Eliminar ítem del detalle |
 
 ---
 
@@ -144,24 +142,117 @@ Desde ahí es posible explorar y probar todos los endpoints disponibles agrupado
 
 ```
 src/
-└── main/
+├── main/
+│   ├── java/com/jenruco/cotizacion/
+│   │   │   CotizacionApplication.java
+│   │   │
+│   │   ├── application/
+│   │   │   └── service/
+│   │   │           ClienteServiceImpl.java
+│   │   │           CotizacionServiceImpl.java
+│   │   │           ProductoServiceImpl.java
+│   │   │
+│   │   ├── domain/
+│   │   │   ├── model/
+│   │   │   │       Auditoria.java
+│   │   │   │       Cliente.java
+│   │   │   │       Cotizacion.java
+│   │   │   │       CotizacionDetalle.java
+│   │   │   │       Producto.java
+│   │   │   │
+│   │   │   └── port/
+│   │   │       ├── in/                         # Interfaces de entrada (servicios)
+│   │   │       │       ClienteService.java
+│   │   │       │       CotizacionService.java
+│   │   │       │       ProductoService.java
+│   │   │       │
+│   │   │       └── out/                        # Interfaces de salida (repositorios)
+│   │   │               ClienteRepository.java
+│   │   │               CotizacionDetalleRepository.java
+│   │   │               CotizacionRepository.java
+│   │   │               ProductoRepository.java
+│   │   │
+│   │   ├── exception/
+│   │   │       CustomException.java
+│   │   │       ErrorResponse.java
+│   │   │       GlobalExceptionHandler.java
+│   │   │
+│   │   ├── infraestructure/
+│   │   │   └── adapter/
+│   │   │       ├── in/
+│   │   │       │   ├── controller/
+│   │   │       │   │   │   ClienteController.java
+│   │   │       │   │   │   CotizacionController.java
+│   │   │       │   │   │   ProductoController.java
+│   │   │       │   │   │
+│   │   │       │   │   └── dto/
+│   │   │       │   │       ├── request/
+│   │   │       │   │       │       ActCostoPvpProductoReqDto.java
+│   │   │       │   │       │       AggCotizacionDetalleReqDto.java
+│   │   │       │   │       │       ClienteReqDto.java
+│   │   │       │   │       │       CotizacionDetalleReqDto.java
+│   │   │       │   │       │       CotizacionReqDto.java
+│   │   │       │   │       │       EditarCotizacionDetalleReqDto.java
+│   │   │       │   │       │       EditarCotizacionReqDto.java
+│   │   │       │   │       │       EliminarClienteReqDto.java
+│   │   │       │   │       │       EliminarCotizacionDetalleReqDto.java
+│   │   │       │   │       │       EliminarRegistroReqDto.java
+│   │   │       │   │       │       ProductoReqDto.java
+│   │   │       │   │       │
+│   │   │       │   │       └── response/
+│   │   │       │   │               ClienteResDto.java
+│   │   │       │   │               CotizacionDetalleResDto.java
+│   │   │       │   │               CotizacionResDto.java
+│   │   │       │   │               ProductoResDto.java
+│   │   │       │   │
+│   │   │       │   └── mapper/
+│   │   │       │           ClienteMapper.java
+│   │   │       │           CotizacionDetalleMapper.java
+│   │   │       │           CotizacionMapper.java
+│   │   │       │           ProductoMapper.java
+│   │   │       │
+│   │   │       └── out/
+│   │   │           └── persistence/
+│   │   │               │   ClienteRepositoryImpl.java
+│   │   │               │   CotizacionDetalleRepositoryImpl.java
+│   │   │               │   CotizacionRepositoryImpl.java
+│   │   │               │   ProductoRepositoryImpl.java
+│   │   │               │
+│   │   │               ├── entity/
+│   │   │               │       AuditoriaEntity.java
+│   │   │               │       ClienteEntity.java
+│   │   │               │       CotizacionDetalleEntity.java
+│   │   │               │       CotizacionEntity.java
+│   │   │               │       ProductoEntity.java
+│   │   │               │
+│   │   │               ├── mapper/
+│   │   │               │       ClienteEntityMapper.java
+│   │   │               │       CotizacionDetalleEntityMapper.java
+│   │   │               │       CotizacionEntityMapper.java
+│   │   │               │       ProductoEntityMapper.java
+│   │   │               │
+│   │   │               └── repository/
+│   │   │                       ClienteJpaRepository.java
+│   │   │                       CotizacionDetalleJpaRepository.java
+│   │   │                       CotizacionJpaRepository.java
+│   │   │                       ProductoJpaRepository.java
+│   │   │
+│   │   └── util/
+│   │       └── validator/
+│   │               ValidarRuc.java
+│   │
+│   └── resources/
+│       │   application.properties
+│       │   application.properties.dist
+│       ├── static/
+│       └── templates/
+│
+└── test/
     └── java/com/jenruco/cotizacion/
-        ├── application/
-        │   └── service/          # Lógica de negocio (ServiceImpl)
-        ├── domain/
-        │   ├── model/            # Entidades del dominio
-        │   └── port/
-        │       ├── in/           # Interfaces de entrada (servicios)
-        │       └── out/          # Interfaces de salida (repositorios)
-        ├── exception/            # Manejo global de excepciones
-        └── infraestructure/
-            └── adapter/
-                └── in/
-                    ├── controller/   # Controllers REST + DTOs
-                    └── mapper/       # Mappers entidad ↔ DTO
+            CotizacionApplicationTests.java
 ```
 
-El proyecto sigue una arquitectura hexagonal (puertos y adaptadores).
+El proyecto sigue una **arquitectura hexagonal** (puertos y adaptadores), separando claramente el dominio del negocio de los detalles de infraestructura.
 
 ---
 
@@ -184,5 +275,12 @@ Los errores manejados incluyen validaciones de campos (`@Valid`), violaciones de
 ## 📝 Notas adicionales
 
 - Las eliminaciones son **lógicas** (soft-delete): se marca el campo `estado = 'I'` en lugar de eliminar el registro físicamente.
-- Al crear o editar una cotización, el sistema **recalcula automáticamente** el total PVP, total costo y rentabilidad.
+- Al crear o editar una cotización, el sistema **recalcula automáticamente** el total PVP, total costo y rentabilidad con la siguiente fórmula:
+
+```
+Rentabilidad (%) = ((Total PVP - Total Costo) / Total PVP) × 100
+```
+
+  Ejemplo: si el Total PVP es $100 y el Total Costo es $60, la rentabilidad será **40%**.
+
 - La validación del RUC se realiza mediante la clase utilitaria `ValidarRuc` al crear o editar clientes.

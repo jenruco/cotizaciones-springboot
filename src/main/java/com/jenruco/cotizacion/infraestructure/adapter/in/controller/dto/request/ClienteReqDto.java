@@ -1,5 +1,6 @@
 package com.jenruco.cotizacion.infraestructure.adapter.in.controller.dto.request;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -28,12 +29,15 @@ public class ClienteReqDto {
     private String email;
 
     @Size(max = 20, message = "El teléfono no puede exceder los 20 caracteres")
+    @Schema(example = "0999999999")
     private String telefono;
 
     @Size(max = 1, message = "El estado no puede exceder los 1 caracter")
+    @Schema(example = "A")
     private String estado;
 
     @NotBlank(message = "El usuario de creación es obligatorio")
 	@Size(max = 50, message = "El usuario de creación no puede exceder los 50 caracteres")
+    @Schema(example = "admin")
     private String usrCreacion;
 }
